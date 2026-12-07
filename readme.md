@@ -28,8 +28,9 @@ Remove-Item -Path $tempDir -Recurse -Force
 ## Linux/macOS installation
 
 ```
+rm -rf /tmp/repo && \
 git clone https://github.com/praxham/htmllery /tmp/repo && \
-rm -f /tmp/repo/readme.md /tmp/repo/update-gallery.ps1 /tmp/repo/.git && \
+rm -rf /tmp/repo/readme.md /tmp/repo/update-gallery.ps1 /tmp/repo/.git && \
 cp -r --update=none /tmp/repo/. . && \
 rm -rf /tmp/repo && \
 bash update-gallery.bash
