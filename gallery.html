@@ -535,6 +535,7 @@
 
       const PAGE_SIZE = 60;
       const VIDEO_PATTERN = /\.(mp4|mkv|mov|webm|avi)$/i;
+      const IMAGE_PATTERN = /\.(jpe?g|png|gif|webp|avif|svg|bmp|ico)$/i;
 
       function getDate(filename) {
         const match = filename.match(/(20\d\d|19\d\d)[-_]?(\d\d)[-_]?(\d\d)/);
@@ -554,6 +555,7 @@
       }
 
       const allItems = [...new Set(MEDIA)]
+        .filter((src) => VIDEO_PATTERN.test(src) || IMAGE_PATTERN.test(src))
         .map((src) => ({
           src,
           name: src.split("/").pop(),
@@ -914,7 +916,6 @@
             .match(/([^/]+)\/[^/]+$/)?.[1]
             .replace(/\b\w/g, (c) => c.toUpperCase()) || "Photos";
 
-        // Inside render(), after getting `filter`:
         const activeName = filter.folder
           ? filter.folder
               .split("/")
