@@ -12,16 +12,25 @@ It is an Immich/Google Photos/iCloud Photos alternative without any Docker conta
 
 Run these commands in the folder you wanna turn into an HTML gallery.
 
-## Windows installation
+## Windows installation (in PowerShell)
 
 ```
-git clone https://github.com/praxham/htmllery .
+$tempDir = Join-Path $env:TEMP "htmllery_$(Get-Random)"
+git clone https://github.com/praxham/htmllery $tempDir
+
+Remove-Item (Join-Path $tempDir "README.md"), (Join-Path $tempDir "update-gallery.bash"), (Join-Path $tempDir ".git") -Recurse -Force -ErrorAction SilentlyContinue
+Copy-Item -Path "$tempDir\*" -Destination . -Recurse -Force
+Remove-Item -Path $tempDir -Recurse -Force
+
 .\update-gallery.ps1
 ```
 
 ## Linux/macOS installation
 
 ```
-git clone https://github.com/praxham/htmllery .
-bash update-gallery.sh
+git clone https://github.com/praxham/htmllery /tmp/repo && \
+rm -f /tmp/repo/readme.md /tmp/repo/update-gallery.ps1 /tmp/repo/.git && \
+cp -r --update=none /tmp/repo/. . && \
+rm -rf /tmp/repo && \
+bash update-gallery.bash
 ```
