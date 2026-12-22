@@ -35,3 +35,8 @@ for f in index.html update-gallery.bash; do [ -e "$f" ] || cp "$tmp/$f" .; done 
 rm -rf "$tmp" && \
 bash update-gallery.bash
 ```
+
+## You might also like
+
+- [HTREAML](https://github.com/praxham/htreaml) - my not-served Jellyfin alternative, for movies and series.
+- [HTMUSICL](https://github.com/praxham/htmusicl) - my not-served Navidrome alternative, for music and albums.
