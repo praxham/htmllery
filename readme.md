@@ -1,4 +1,4 @@
-# HTMLLERY - a non-served Immich alternative
+# HTMLLERY - a not-served Immich alternative
 
 <table> <tr> <td align="center" width="80%">
 <img src="https://raw.githubusercontent.com/praxham/htmllery/refs/heads/main/desktop-screenshot.png"/></td>
