@@ -1,8 +1,8 @@
-# Writes all folders and media paths into the MEDIA array in gallery.html.
+# Writes all folders and media paths into the MEDIA array in index.html.
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 
-$htmlPath = Join-Path $PSScriptRoot "gallery.html"
+$htmlPath = Join-Path $PSScriptRoot "index.html"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $mediaExtensions = @(
   "jpg", "jpeg", "png", "gif", "webp", "bmp", "avif", "svg",
@@ -10,14 +10,14 @@ $mediaExtensions = @(
 )
 
 if (-not (Test-Path -LiteralPath $htmlPath)) {
-  [Console]::Error.WriteLine("Error: gallery.html was not found next to this script.")
+  [Console]::Error.WriteLine("Error: index.html was not found next to this script.")
   exit 1
 }
 
 $text = [System.IO.File]::ReadAllText($htmlPath, $utf8)
 
 if (-not ($text.Contains("MEDIA:START") -and $text.Contains("MEDIA:END"))) {
-  [Console]::Error.WriteLine("Error: gallery.html has no MEDIA markers. Use the new gallery.html.")
+  [Console]::Error.WriteLine("Error: index.html has no MEDIA markers. Use the new index.html.")
   exit 1
 }
 
@@ -78,4 +78,4 @@ if (-not $done) {
 }
 
 [System.IO.File]::WriteAllText($htmlPath, ($output -join $newline), $utf8)
-Write-Host "Wrote $($sortedPaths.Count) paths to gallery.html"
+Write-Host "Wrote $($sortedPaths.Count) paths to index.html"

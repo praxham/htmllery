@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Writes all folders and media paths into the MEDIA array in gallery.html.
-# Usage: bash update-gallery.sh   (keep this next to gallery.html)
+# Writes all folders and media paths into the MEDIA array in index.html.
+# Usage: bash update-gallery.sh   (keep this next to index.html)
 set -euo pipefail
 cd "$(dirname "$0")"
 
 html=index.html
 grep -q 'MEDIA:START' "$html" && grep -q 'MEDIA:END' "$html" || {
-  echo "Error: $html has no MEDIA markers. Use the new gallery gallery.html." >&2
+  echo "Error: $html has no MEDIA markers. Use the new gallery index.html." >&2
   exit 1
 }
 
