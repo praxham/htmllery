@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-html=gallery.html
+html=index.html
 grep -q 'MEDIA:START' "$html" && grep -q 'MEDIA:END' "$html" || {
   echo "Error: $html has no MEDIA markers. Use the new gallery gallery.html." >&2
   exit 1
